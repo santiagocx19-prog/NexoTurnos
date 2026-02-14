@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Clientes{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h2>Nuevo cliente</h2>
+    <form method="post" action="/clientes" class="grid-form">
+        <label>Nombre
+            <input type="text" name="nombre" required>
+        </label>
+        <label>Telefono
+            <input type="text" name="telefono">
+        </label>
+        <button type="submit">Guardar cliente</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Clientes</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Telefono</th>
+                <th>Creado</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in clientes %}
+                <tr>
+                    <td>{{ c.id }}</td>
+                    <td>{{ c.nombre }}</td>
+                    <td>{{ c.telefono }}</td>
+                    <td>{{ c.creado_en }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="4">Sin clientes todavia.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}
